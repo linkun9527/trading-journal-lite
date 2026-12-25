@@ -280,3 +280,41 @@ def test_load_bybit_csv():
     assert result.iloc[0]["side"] == "long"
     assert result.iloc[1]["side"] == "short"
     assert result["tag"].tolist() == ["untagged", "untagged"]
+
+
+def test_enrich_trades_sorts_by_date_before_equity_curve():
+    df = pd.DataFrame([
+        {
+            "date": "2026-05-02",
+            "symbol": "ETHUSDT",
+            "side": "long",
+            "qty": 1,
+            "entry_price": 100,
+            "exit_price": 95,
+            "fee": 0,
+        },
+        {
+            "date": "2026-05-01",
+            "symbol": "BTCUSDT",
+            "side": "long",
+            "qty": 1,
+            "entry_price": 100,
+            "exit_price": 110,
+            "fee": 0,
+        },
+    ])
+
+    result = enrich_trades(df)
+
+    assert result["symbol"].tolist() == ["BTCUSDT", "ETHUSDT"]
+    assert result["equity_curve"].tolist() == [10, 5]
+
+
+def test_sample_trades_file_loads_and_summarizes():
+    sample_path = Path(__file__).resolve().parents[1] / "sample_trades.csv"
+
+    raw = load_trades_from_csv(sample_path)
+    stats = summary_stats(raw)
+
+    assert stats["total_trades"] == 24
+    assert set(raw["tag"]) == {"breakout", "manual", "pullback", "scalp"}
