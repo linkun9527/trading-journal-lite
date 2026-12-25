@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trading-journal-lite"
+version = "0.2.0"
+description = "A lightweight, local-first trading journal for CSV-based trade review"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+keywords = ["trading-journal", "csv", "streamlit", "pandas", "local-first"]
+dependencies = [
+    "pandas>=2.2.0",
+    "streamlit>=1.50.0",
+    "plotly>=5.22.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+
+[project.urls]
+Homepage = "https://github.com/linkun9527/trading-journal-lite"
+Issues = "https://github.com/linkun9527/trading-journal-lite/issues"
+
+[tool.setuptools]
+packages = ["trading_journal"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
