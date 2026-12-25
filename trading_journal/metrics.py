@@ -38,6 +38,7 @@ def enrich_trades(df: pd.DataFrame) -> pd.DataFrame:
 
     result = df.copy()
     result["date"] = pd.to_datetime(result["date"])
+    result = result.sort_values("date").reset_index(drop=True)
     result["fee"] = result.get("fee", 0)
     result = normalize_tag_column(result)
     result["pnl"] = result.apply(calculate_pnl, axis=1)
