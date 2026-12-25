@@ -1,0 +1,36 @@
+name: Bug report
+description: Report something that does not work as expected
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: csv-format
+    attributes:
+      label: CSV format
+      options:
+        - Standard
+        - Binance Futures
+        - Bybit
+        - Built-in sample data
+    validations:
+      required: true
+  - type: textarea
+    id: sample-csv
+    attributes:
+      label: Minimal sample CSV
+      description: Paste the smallest anonymized CSV that reproduces the problem. Change real quantities and prices first — never share your actual trade history.
+      render: csv
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Python and Streamlit versions (for example, Python 3.12, Streamlit 1.50).
+    validations:
+      required: true
